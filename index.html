@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Avantika! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Dancing+Script:wght=700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        
+        <div class="profile-photo-container">
+            <img src="profile.jpg" alt="Avantika's Profile Photo" class="profile-photo">
+        </div>
+        
+        <h1 class="script-font">Happy Birthday, Avantika!</h1>
+        <p class="subtitle">Welcome to the **Galaxy of Surprises!** Play the games to unlock your gift!</p>
+        
+        <div class="music-player-section">
+            <h3><i class="fas fa-compact-disc"></i> Birthday Beats</h3>
+            <p class="audio-note">Hit play for the perfect party soundtrack!</p>
+            <audio controls loop>
+                <source src="birthday_song.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        <div class="wish-wall-section">
+            <h2><i class="fas fa-meteor"></i> The Friendship Meteor Shower</h2>
+            <div id="wishWall" class="wish-wall">
+                <p class="initial-wish">A stream of wishes is flowing your way!</p>
+            </div>
+            <button id="showNextWishButton" class="guess-button">Show Another Wish</button>
+        </div>
+        
+        <div class="game-section">
+            <h2><i class="fas fa-gamepad"></i> Challenge Zone</h2>
+            
+            <div class="game-area" id="game1-area">
+                <h3>1. Galactic Guess (1-10)</h3>
+                <input type="number" id="guessInput" class="guess-input" min="1" max="10" placeholder="Guess (1-10)">
+                <button id="guessButton" class="guess-button">Guess!</button>
+                <p id="game1Result" class="game-result"></p>
+            </div>
+            
+            <div class="game-area hidden-game" id="game2-area">
+                <h3>2. Memory Match (Find Pairs)</h3>
+                <div id="memoryGrid" class="memory-grid">
+                    </div>
+                <p id="game2Result" class="game-result"></p>
+            </div>
+
+            <div class="game-area hidden-game" id="game3-area">
+                <h3>3. Balloon Pop</h3>
+                <p>Click the purple balloon 3 times before the timer runs out!</p>
+                <div id="balloonArea" class="balloon-area">
+                    <div class="balloon purple" id="targetBalloon"></div>
+                    <div class="balloon green"></div>
+                    <div class="balloon red"></div>
+                </div>
+                <p id="game3Result" class="game-result"></p>
+                <p id="balloonTimer"></p>
+                <button id="startBalloonGame" class="guess-button">Start Balloon Pop</button>
+            </div>
+
+            <div id="gameProgressTracker" style="margin-top: 20px;">
+                <p>Progress: 
+                    <span id="progress1">Guess: <i class="fas fa-times-circle text-red"></i></span> | 
+                    <span id="progress2">Memory: <i class="fas fa-times-circle text-red"></i></span> | 
+                    <span id="progress3">Balloon: <i class="fas fa-times-circle text-red"></i></span>
+                </p>
+            </div>
+
+        </div>
+        <button id="revealButton" class="guess-button" disabled style="margin-top: 30px;">
+            <i class="fas fa-lock"></i> Locked Gift (Win all 3 games) <i class="fas fa-lock"></i>
+        </button>
+
+        <div id="hiddenMessage" class="message-card hidden">
+            <h2><i class="fas fa-star text-pink"></i> Congratulations, Superstar! <i class="fas fa-star text-pink"></i></h2>
+            <p>Dearest Avantika,</p>
+            <p>**Congratulations on clearing all the challenges!** This message is just for you. Wishing you a day filled with joy, laughter, and everything wonderful. You are an incredible friend, and I hope this next year brings you all the success and happiness you deserve!</p>
+            <p class="signature">- Nazim</p> </div>
+    </div> 
+    
+    <div id="photoGallery" class="photo-gallery-section hidden">
+        <h2><i class="fas fa-camera-retro"></i> Avantika's Stellar Moments</h2>
+        <p class="gallery-subtitle">A collection of memories, just for you!</p>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <img src="avantika_photo1.jpg" alt="Avantika's Photo 1">
+                <div class="photo-caption">That hilarious day at the park!</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo2.jpg" alt="Avantika's Photo 2">
+                <div class="photo-caption">Our first big adventure!</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo3.jpg" alt="Avantika's Photo 3">
+                <div class="photo-caption">The time we won the trivia night.</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo4.jpg" alt="Avantika's Photo 4">
+                <div class="photo-caption">Late-night talks and coffee runs.</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo5.jpg" alt="Avantika's Photo 5">
+                <div class="photo-caption">This view was worth the hike!</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo6.jpg" alt="Avantika's Photo 6">
+                <div class="photo-caption">You, absolutely shining!</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="avantika_photo7.jpg" alt="Avantika's Photo 7">
+                <div class="photo-caption">The best road trip moment.</div>
+            </div>
+            
+        </div>
+        <p style="margin-top: 20px;">More stellar memories coming your way!</p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
